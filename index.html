@@ -6,6 +6,8 @@
         <meta name="viewport" content="width=device-width" />
         <title>Hashim's Portfolio</title>
         <link rel="stylesheet" type="text/css" href="stylesheet/portfolio.css">
+        <!--Link to the JavaScript file-->
+        <script src="js/portfolio.js" defer></script>
     </head>
 
     <!--Body-->
@@ -13,10 +15,10 @@
 
         <!--Navbar-->
         <div class="Navbar">
-            <a class="active" href="#Home">Home</a>
-            <a href="#About">About</a>
-            <a href="#GitHub">GitHub</a>
-            <a href="#Contact">Contact</a>
+            <a class="active" href="#Home" onclick="setActive(this)">Home</a>
+            <a href="#About" onclick="setActive(this)">About</a>
+            <a href="#GitHub" onclick="setActive(this)">GitHub</a>
+            <a href="#Contact" onclick="setActive(this)">Contact</a>
         </div>
 
         <!--Breaks inserted to add space between navbar and the first heading-->
@@ -32,13 +34,16 @@
         <source src="images/video/background.mp4" type="video/mp4">
 </video>
             <h1 class="white-text">Hashim's Portfolio</h1>
+            <!--JavaScript puts a greeting here based on the time of day-->
+            <h2 class="center" id="Greeting"></h2>
             <strong>
                 <p class="center">
-                    <q>The computer programmer is a creator of universes for which he alone is the lawgiver.
-                        <br>No playwright, no stage director, no emperor, however powerful, has ever exercised such absolute authority to arrange a stage or
-                        <br>field of battle and to command such unswervingly dutiful actors or troops.
-                    </q>
-                    <br> -Joseph Weizenbaum
+                    <q>What surprises me most about humankind is that we get bored of our childhood, rush to grow up, and long to be children again.
+    <br>That we lose our health to make money and then lose our money to restore our health.
+    <br>That by thinking anxiously about the future, we forget the present, such that we live in neither the present nor the future.
+    <br>That we live as if we'll never die and die as though we've never lived.
+</q>
+                    <br> ~Anaïs Nin, Delta of Venus
                     <br>
                     <br> My name is Hashim. Welcome to my portfolio website. On it, I will tell you about my background and experience.
                     <br>
@@ -70,11 +75,11 @@
             <div class="Column_1">
                 <h1>GitHub</h1>
                 <p>You can view my coding projects on my GitHub profile here:</p>
-                <p class="center"><a href="https://https://github.com/Hashim4810" target="_blank">My GitHub</a></p>
+                <p class="center"><a href="https://github.com/Hashim4810" target="_blank">My GitHub</a></p>
             </div>
             <!--Right column-->
             <div class="Column_2">
-                <a href="https://https://github.com/Hashim4810" target="_blank"><img src="images/github.jpg" alt="Street lamp glowing in a snowy forest"></a>
+                <a href="https://github.com/Hashim4810" target="_blank"><img src="images/github.jpg" alt="Street lamp glowing in a snowy forest"></a>
             </div>
         </div>
 
@@ -88,7 +93,8 @@
             <div class="Column_1 Column_tall">
                 <h1>Contact</h1>
                 <!--Insert your Formspree endpoint in the action attribute to make the form send messages-->
-                <form action="" method="POST">
+                <!--onsubmit runs checkForm() first; if it returns false, the form is not sent-->
+                <form action="" method="POST" onsubmit="return checkForm()">
                     <label for="Name">Name:</label>
                         <input type="text" id="Name" name="Name" placeholder="Please enter your name here">
                     <label for="Email">Email:</label>
@@ -97,12 +103,15 @@
                         <input type="text" id="Message" name="Message" placeholder="Please write your message here">
                         <input type="submit" value="SUBMIT">
                 </form>
+                <!--JavaScript shows a message here if a field is missing-->
+                <p id="Form_Message"></p>
             </div>
         </div>
 
         <!--Footer section-->
         <footer>
-            <p class="center">&copy; 2026 Hashim, <a href="https://github.com/your-username" target="_blank">GitHub</a></p>
+            <!--JavaScript fills in the current year in the span below-->
+            <p class="center">&copy; <span id="Year">2026</span> Hashim, <a href="https://github.com/Hashim4810" target="_blank">GitHub</a></p>
         </footer>
     </body>
 </html>
